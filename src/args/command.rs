@@ -5,7 +5,7 @@ use std::{
 };
 
 use base64::{Engine, prelude::BASE64_STANDARD};
-use chrono::{FixedOffset, TimeZone, Timelike};
+use chrono::{FixedOffset, TimeZone};
 use clap::{Args, Parser, Subcommand};
 use tracing::{error, info};
 
