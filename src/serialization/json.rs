@@ -1,4 +1,4 @@
-use std::{fs, io::Error, path::PathBuf};
+use std::{fs, path::PathBuf};
 
 use clap::Args;
 use serde_json::Value;
