@@ -9,7 +9,7 @@ use chrono::{FixedOffset, TimeZone};
 use clap::{Args, Parser, Subcommand};
 use tracing::{error, info};
 
-use crate::serialization::json::JsonArgs;
+use crate::{number::conversion::ConversionArgs, serialization::json::JsonArgs};
 
 ///
 /// 命令行的解析和定义
@@ -38,6 +38,9 @@ impl Cli {
             Commands::Json(json) => {
                 json.execute();
             }
+            Commands::Number(number) => {
+                number.execute();
+            }
             _ => {
                 info!("Not support command");
             }
@@ -63,6 +66,9 @@ enum Commands {
         long_about = "Json command"
     )]
     Json(JsonArgs),
+
+    #[command(about = "Number tool", long_about = "Number command")]
+    Number(ConversionArgs),
 }
 
 ///

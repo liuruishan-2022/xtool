@@ -1,4 +1,5 @@
 pub mod args;
+pub mod number;
 pub mod serialization;
 
 fn main() {
