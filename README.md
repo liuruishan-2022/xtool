@@ -115,3 +115,8 @@ xtool time --help
 # 显示 JSON 命令帮助
 xtool json --help
 ```
+
+## 后续准备添加的特性
+
+1. 增加yaml,json,xml的转换功能
+2. 提供解析protobuf的功能
