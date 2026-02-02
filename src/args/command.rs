@@ -9,7 +9,7 @@ use chrono::{FixedOffset, TimeZone};
 use clap::{Args, Parser, Subcommand};
 use tracing::{error, info};
 
-use crate::{number::conversion::ConversionArgs, serialization::json::JsonArgs};
+use crate::{number::conversion::ConversionArgs, serialization::json::JsonArgs, serialization::proto::ProtoArgs};
 
 ///
 /// 命令行的解析和定义
@@ -41,8 +41,8 @@ impl Cli {
             Commands::Number(number) => {
                 number.execute();
             }
-            _ => {
-                info!("Not support command");
+            Commands::Proto(proto) => {
+                proto.execute();
             }
         }
     }
@@ -69,6 +69,13 @@ enum Commands {
 
     #[command(about = "Number tool", long_about = "Number command")]
     Number(ConversionArgs),
+
+    #[command(
+        arg_required_else_help = true,
+        about = "Proto tool",
+        long_about = "Proto binary parser command"
+    )]
+    Proto(ProtoArgs),
 }
 
 ///
