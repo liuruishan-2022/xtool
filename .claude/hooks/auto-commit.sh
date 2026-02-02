@@ -31,5 +31,5 @@ fi
 # Create commit with Claude attribution
 git commit -m "$COMMIT_MSG" -m "Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>"
 
-# Push to remote
-git push
+# Push to remote (using proxychains for VPN)
+proxychains git push
