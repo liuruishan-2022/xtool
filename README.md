@@ -6,6 +6,7 @@ Xtool 支持如下的功能:
 2. 提供 time 系列的工具
 3. 提供 json 工具
 4. 支持数字的各种进制的转换
+5. 提供 proto 工具，用于解析 protobuf 二进制数据
 
 所有功能暂时先支持命令行,后续支持 web 接口 api
 
@@ -97,6 +98,61 @@ xtool json --compact '{"name": "test","value": 123}'
 xtool json --cf /path/to/input.json
 ```
 
+### Proto 工具
+
+提供 Protobuf 二进制数据解析功能，支持多种输入格式和 wire format 解析。
+
+#### 从十六进制字符串解析
+
+```bash
+# 解析十六进制字符串
+xtool proto -x "089601"
+# 或者
+xtool proto --hex "089601"
+```
+
+#### 从 Base64 字符串解析
+
+```bash
+# 解析 Base64 编码的 protobuf 数据
+xtool proto -b "CWGd"
+# 或者
+xtool proto --base64 "CWGd"
+```
+
+#### 从文件解析
+
+```bash
+# 从十六进制文件解析
+xtool proto --hf /path/to/hex.txt
+
+# 从 Base64 文件解析
+xtool proto --bf /path/to/base64.txt
+
+# 直接从二进制文件解析
+xtool proto -f /path/to/proto.bin
+# 或者
+xtool proto --file /path/to/proto.bin
+```
+
+#### 仅显示十六进制数据
+
+```bash
+# 不解析，仅显示十六进制格式
+xtool proto -x "089601" --show-hex
+```
+
+#### Wire Format 支持
+
+Proto 工具支持解析所有 protobuf wire format 类型：
+
+- **Varint** (type 0): 变长整数编码
+- **64-bit** (type 1): 固定 64 位值（double）
+- **Length-delimited** (type 2): 长度前缀的值（字符串、嵌套消息、重复字段等）
+- **32-bit** (type 5): 固定 32 位值（float）
+
+解析结果以 JSON 格式输出，包含字段号、wire 类型和解析后的值。
+
 ## 帮助信息
 
 ```bash
@@ -114,9 +170,11 @@ xtool time --help
 
 # 显示 JSON 命令帮助
 xtool json --help
+
+# 显示 Proto 命令帮助
+xtool proto --help
 ```
 
 ## 后续准备添加的特性
 
 1. 增加yaml,json,xml的转换功能
-2. 提供解析protobuf的功能
